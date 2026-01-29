@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HTML MCQ Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      padding: 20px;
+    }
+    .quiz-box {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 { color: #333; }
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background: #1e6be3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .answer {
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+    #result {
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<h1>HTML Basics - MCQ Quiz</h1>
+
+<form id="quiz">
+
+<div class="quiz-box">
+<h2>1. Which is the start tag?</h2>
+<input type="radio" name="q1"> Tourism<br>
+<input type="radio" name="q1"> &lt;/h1&gt;<br>
+<input type="radio" name="q1"> None of the above<br>
+<input type="radio" name="q1" value="correct"> &lt;h1&gt;<br>
+<p class="answer">Correct: &lt;h1&gt;</p>
+</div>
+
+<div class="quiz-box">
+<h2>2. Paragraph element?</h2>
+<input type="radio" name="q2" value="correct"> &lt;p&gt;You progress&lt;/p&gt;<br>
+<input type="radio" name="q2"> &lt;button&gt;...<br>
+<input type="radio" name="q2"> &lt;h1&gt;...<br>
+<input type="radio" name="q2"> &lt;body&gt;...<br>
+<p class="answer">Correct: &lt;p&gt;</p>
+</div>
+
+<div class="quiz-box">
+<h2>3. Main heading element?</h2>
+<input type="radio" name="q3"> &lt;p&gt;<br>
+<input type="radio" name="q3"> None<br>
+<input type="radio" name="q3" value="correct"> &lt;h1&gt;<br>
+<input type="radio" name="q3"> &lt;button&gt;<br>
+<p class="answer">Correct: &lt;h1&gt;</p>
+</div>
+
+<div class="quiz-box">
+<h2>4. Start tag of paragraph?</h2>
+<input type="radio" name="q4"> &lt;button&gt;<br>
+<input type="radio" name="q4" value="correct"> &lt;p&gt;<br>
+<input type="radio" name="q4"> &lt;h1&gt;<br>
+<input type="radio" name="q4"> &lt;/p&gt;<br>
+<p class="answer">Correct: &lt;p&gt;</p>
+</div>
+
+<div class="quiz-box">
+<h2>5. End tag of button?</h2>
+<input type="radio" name="q5" value="correct"> &lt;/button&gt;<br>
+<input type="radio" name="q5"> &lt;button&gt;<br>
+<input type="radio" name="q5"> &lt;/p&gt;<br>
+<input type="radio" name="q5"> &lt;body&gt;<br>
+<p class="answer">Correct: &lt;/button&gt;</p>
+</div>
+
+<div class="quiz-box">
+<h2>6. Valid button code?</h2>
+<input type="radio" name="q6"> &lt;/p&gt;<br>
+<input type="radio" name="q6"> &lt;/body&gt;<br>
+<input type="radio" name="q6"> &lt;/h1&gt;<br>
+<input type="radio" name="q6" value="correct"> &lt;/button&gt;<br>
+<p class="answer">Correct: &lt;/button&gt;</p>
+</div>
+
+<div class="quiz-box">
+<h2>7. Button element?</h2>
+<input type="radio" name="q7"> &lt;p&gt;<br>
+<input type="radio" name="q7" value="correct"> &lt;button&gt;Continue&lt;/button&gt;<br>
+<input type="radio" name="q7"> &lt;h1&gt;<br>
+<input type="radio" name="q7"> All<br>
+<p class="answer">Correct: &lt;button&gt;</p>
+</div>
+
+<div class="quiz-box">
+<h2>8. HTML stands for?</h2>
+<input type="radio" name="q8" value="correct"> True<br>
+<input type="radio" name="q8"> False<br>
+<p class="answer">Correct: True</p>
+</div>
+
+<div class="quiz-box">
+<h2>9. Valid HTML syntax?</h2>
+<input type="radio" name="q9" value="correct"> &lt;tag&gt;content&lt;/tag&gt;<br>
+<input type="radio" name="q9"> All<br>
+<input type="radio" name="q9"> {tag}<br>
+<input type="radio" name="q9"> [tag]<br>
+<p class="answer">Correct: &lt;tag&gt;content&lt;/tag&gt;</p>
+</div>
+
+<div class="quiz-box">
+<h2>10. Valid paragraph code?</h2>
+<input type="radio" name="q10"> &lt;button&gt;<br>
+<input type="radio" name="q10"> &lt;h1&gt;<br>
+<input type="radio" name="q10"> &lt;body&gt;<br>
+<input type="radio" name="q10" value="correct"> &lt;p&gt;<br>
+<p class="answer">Correct: &lt;p&gt;</p>
+</div>
+
+<button type="button" onclick="submitQuiz()">Submit Quiz</button>
+<button type="button" onclick="showAnswers()">Show Answers</button>
+
+</form>
+
+<p id="result"></p>
+
+<script>
+function submitQuiz() {
+  let score = 0;
+  let total = 10;
+  let answers = document.querySelectorAll('input[value="correct"]');
+  answers.forEach(ans => {
+    if(ans.checked) score++;
+  });
+  document.getElementById("result").innerHTML =
+    "Your Score: " + score + " / " + total;
+}
+
+function showAnswers() {
+  let all = document.querySelectorAll(".answer");
+  all.forEach(a => a.style.display = "block");
+}
+</script>
+
+</body>
+</html>
